@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Smart – Revolutionizing Agriculture</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            overflow-x: hidden;
+        }
+
+        h2, h3 {
+            color: #4CAF50;
+            text-align: center;
+        }
+
+        p {
+            color: #333;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #333;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            color: #89f067;
+            text-decoration: none;
+            padding: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #4CAF50;
+            border-radius: 5px;
+        }
+
+        /* Title & Motto Section */
+        .title-section {
+            background: linear-gradient(90deg, #644ac3, #f326a7);
+            font-size: 4rem;
+            padding: 3rem;
+            text-align: center;
+            color: rgb(255, 255, 255);
+            animation: fade-in 2s ease-in-out;
+        }
+
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .motto {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: url('static/cbg2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 0;
+            position: relative;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Semi-transparent overlay for readability */
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.5); /* 50% opacity black overlay */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.8); /* Light overlay behind text */
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content h2 {
+            color: #333;
+        }
+
+        .hero-content p {
+            color: #555;
+        }
+
+        /* Why Choose Us Section */
+        .choose-section {
+            background-color: #ffffff;
+            padding: 4rem 2rem;
+            animation: slide-up 1.5s ease;
+        }
+
+        @keyframes slide-up {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .choose-section h2 {
+            margin-bottom: 2rem;
+            color: #e10f0f;
+        }
+
+        .choose-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer-logo img {
+            width: 80px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-policies {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Title & Motto Section -->
+    <section class="title-section">
+        <h1>Farm Smart</h1>
+        <p class="motto">"Empowering Farmers with Smart Technology for a Sustainable Future"</p>
+    </section>
+
+    <!-- Hero Section with Overlay -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div> <!-- Semi-transparent overlay -->
+        <div class="hero-content">
+            <h2>About Farm Smart</h2>
+            <p>
+                At Farm Smart, we believe in using cutting-edge technology to revolutionize agriculture. 
+                Our platform helps farmers monitor soil health, track weather patterns, and use data-driven 
+                insights to make smart, sustainable decisions. By integrating AI, IoT, and big data, we aim to 
+                enhance productivity while preserving our environment for future generations.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="choose-section">
+        <h2>Why Choose Us?</h2>
+        <p>Our platform is designed to empower farmers with smart technology, enabling sustainable and data-driven farming practices.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="/static/FARM SMART.png" alt="Farm Smart Footer Logo">
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-policies">
+            &copy; 2024 Farm Smart. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Suggestions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('static/cbg7.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            margin: 0 1rem;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #4CAF50;
+            border-radius: 5px;
+            transform: scale(1.1);
+        }
+
+        /* Title Section */
+        .title-container {
+            text-align: center;
+            margin-top: 150px;
+            animation: fadeInDown 1.2s ease-in-out;
+        }
+
+        .title-container h1 {
+            font-size: 3.5rem;
+            color: #ffdd57;
+            margin: 0.5rem;
+        }
+
+        .title-container p {
+            font-size: 1.3rem;
+            color: #ffe600;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            justify-content: space-around;
+            width: 80%;
+            margin: 2rem 0;
+        }
+
+        /* Data Container */
+        .data-container, .suggestions-container {
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            width: 45%;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .data-container {
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+            animation: slideInLeft 1s ease-in-out;
+        }
+
+        .suggestions-container {
+            background: linear-gradient(135deg, #5aec47, #f82056);
+            color: #fff;
+            animation: slideInRight 1s ease-in-out;
+        }
+
+        .data-container h3, .suggestions-container h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        /* List Styling */
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .data-container ul li, .suggestions-container ul li {
+            background: rgba(255, 255, 255, 0.15);
+            margin: 0.5rem 0;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/suggestion">Enter Data Again</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Title Section -->
+    <div class="title-container">
+        <h1>Crop Suggestions</h1>
+        <p>Your personalized crop recommendations for optimal growth.</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Data Container -->
+        <div class="data-container">
+            <h3>Information Provided</h3>
+            <ul>
+                <li>Nitrogen (N): {{ nitrogen }}</li>
+                <li>Phosphorus (P): {{ phosphorus }}</li>
+                <li>Potassium (K): {{ potassium }}</li>
+                <li>Temperature (°C): {{ temperature }}</li>
+                <li>Humidity (%): {{ humidity }}</li>
+                <li>pH Level: {{ ph }}</li>
+                <li>Rainfall (mm): {{ rainfall }}</li>
+            </ul>
+        </div>
+
+        <!-- Suggestions Container -->
+        <div class="suggestions-container">
+            <h2>Recommended Crops</h2>
+            <ul>
+                {% for crop in suggestion_crops %}
+                    <li>{{ crop }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Farm Smart. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

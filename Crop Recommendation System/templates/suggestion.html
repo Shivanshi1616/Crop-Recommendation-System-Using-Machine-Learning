@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Data Input</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrQkTy1mZ2s4eS+/kQbTwCAG6uC2rWg9I1C1E6k+e8WfNzYChGk3bLkB7lA2+HdPq1X+Lz1G3HxM0gk0Kw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* CSS Variables for easy theming */
+        :root {
+            --primary-color: #32cd32;
+            --secondary-color: #00fa9a;
+            --background-overlay: rgba(0, 0, 0, 0.5);
+            --navbar-height: 60px;
+            --transition-speed: 0.3s;
+            --font-primary: 'Roboto', sans-serif;
+            --font-secondary: 'Montserrat', sans-serif;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: url('static/farmbg2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+            transition: background var(--transition-speed);
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar .logo {
+            font-family: var(--font-secondary);
+            font-size: 24px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logo i {
+            margin-right: 8px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background var(--transition-speed), color var(--transition-speed);
+        }
+
+        .navbar ul li a:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Title and Motto */
+        .title-container {
+            text-align: center;
+            margin-top: calc(var(--navbar-height) + 100px);
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px 20px;
+            border-radius: 10px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .title-container h1 {
+            font-family: var(--font-secondary);
+            font-size: 48px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .title-container p {
+            font-size: 20px;
+            color: #fff;
+            font-style: italic;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* Form Container */
+        .form-container {
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 40px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 255, 127, 0.4);
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            font-family: var(--font-secondary);
+        }
+
+        /* Form Inputs */
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-container label {
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+            color: #ddd;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="number"],
+        .form-container select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: background var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .form-container input[type="text"]::placeholder,
+        .form-container input[type="number"]::placeholder {
+            color: #ccc;
+        }
+
+        .form-container input[type="text"]:focus,
+        .form-container input[type="number"]:focus,
+        .form-container select:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        /* Submit Button */
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #fff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background var(--transition-speed), box-shadow var(--transition-speed), transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container button i {
+            margin-left: 8px;
+        }
+
+        .form-container button:hover {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            box-shadow: 0 6px 20px rgba(0, 255, 127, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        footer.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar ul {
+                display: none;
+            }
+
+            .navbar .menu-toggle {
+                display: block;
+                cursor: pointer;
+                color: #fff;
+                font-size: 24px;
+            }
+
+            .navbar.active ul {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--navbar-height);
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                padding: 10px 0;
+            }
+
+            .navbar.active ul li {
+                text-align: center;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling"></i> FarmData
+        </div>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Title and Motto -->
+    <div class="title-container">
+        <h1>Welcome To Farm Data Input</h1>
+        <p>Your Gateway to Smart Agriculture</p>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+        <h2>Enter Farm Data</h2>
+        <form action="/submit" method="POST">
+            <label for="nitrogen">Nitrogen (N)</label>
+            <input type="number" id="nitrogen" name="nitrogen" placeholder="e.g., 50" required>
+
+            <label for="phosphorus">Phosphorus (P)</label>
+            <input type="number" id="phosphorus" name="phosphorus" placeholder="e.g., 30" required>
+
+            <label for="potassium">Potassium (K)</label>
+            <input type="number" id="potassium" name="potassium" placeholder="e.g., 20" required>
+
+            <label for="temperature">Temperature (°C)</label>
+            <input type="text" id="temperature" name="temperature" placeholder="e.g., 25°C" required>
+
+            <label for="humidity">Humidity (%)</label>
+            <input type="text" id="humidity" name="humidity" placeholder="e.g., 80%" required>
+
+            <label for="ph">pH</label>
+            <input type="text" id="ph" name="ph" placeholder="e.g., 6.5" required>
+
+            <label for="rainfall">Rainfall (mm)</label>
+            <input type="text" id="rainfall" name="rainfall" placeholder="e.g., 200mm" required>
+
+            <button type="submit">Submit <i class="fas fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 FarmData. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Footer visibility
+            const footer = document.querySelector('footer');
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
+                footer.classList.add('visible');
+            } else {
+                footer.classList.remove('visible');
+            }
+        });
+
+        // Responsive navbar toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navbar = document.querySelector('.navbar ul');
+
+        menuToggle.addEventListener('click', () => {
+            document.querySelector('.navbar').classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

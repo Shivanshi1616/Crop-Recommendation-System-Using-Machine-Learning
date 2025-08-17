@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your Experience – Farm Smart</title>
+    <style>
+        /* General Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('static/cbg7.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        h2 {
+            color: #ff6347;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #2d2d2d;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #ff6347;
+            border-radius: 5px;
+        }
+
+        /* Share Experience Form Section */
+        .experience-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            margin-top: 5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 5rem auto;
+        }
+
+        .experience-section h2 {
+            color: #333;
+        }
+
+        .experience-section p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .experience-section form input,
+        .experience-section form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .experience-section form input[type="submit"] {
+            background-color: #ff6347;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            border: none;
+        }
+
+        .experience-section form input[type="submit"]:hover {
+            background-color: #ff4500;
+        }
+
+        /* Message Box */
+        .message-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(50, 50, 50, 0.9);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            z-index: 1001;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .message-box h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #4CAF50;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2d2d2d;
+            color: #fff;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            width: 80px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            color: #ff6347;
+        }
+
+        .footer-policies {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/quiz">Quiz</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Share Experience Section -->
+    <section id="share-experience" class="experience-section">
+        <h2>Share Your Experience</h2>
+        <p>We’d love to hear about your journey with Farm Smart. Please share your thoughts and experiences below.</p>
+        <form id="experience-form" action="{{ url_for('experience_data') }}" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="experience" rows="6" placeholder="Share your experience..." required></textarea>
+            <input type="submit" value="Submit">
+        </form>
+    </section>
+
+    <!-- Message Box -->
+    <div id="message-box" class="message-box">
+        <h3>Your experience has been submitted! Thank you!</h3>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="/static/FARM SMART.png" alt="Farm Smart Footer Logo">
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-policies">
+            &copy; 2024 Farm Smart. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('experience-form').addEventListener('submit', function(event) {
+            event.preventDefault();  // Prevent default form submission
+
+            // Show the message box
+            var messageBox = document.getElementById('message-box');
+            messageBox.style.display = 'block';
+
+            // Hide the message box after 3 seconds
+            setTimeout(function() {
+                messageBox.style.display = 'none';
+            }, 3000);
+
+            // Clear the form
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
